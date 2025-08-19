@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <title>Eurobike</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="icon" type="image/png" href="./img/favicon.png" />
+
+    <!-- Configuração do CAPTCHA-->
+    <meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+    <script src="https://www.google.com/recaptcha/api.js"></script>
+    <script>
+      function timestamp() {
+        var response = document.getElementById("g-recaptcha-response");
+        if (response == null || response.value.trim() == "") {
+          var elems = JSON.parse(
+            document.getElementsByName("captcha_settings")[0].value
+          );
+          elems["ts"] = JSON.stringify(new Date().getTime());
+          document.getElementsByName("captcha_settings")[0].value =
+            JSON.stringify(elems);
+        }
+      }
+      setInterval(timestamp, 500);
+    </script>
+
+  </head>
+  <body>
+    <header>
+      <img
+        src="./img/logo.png"
+        alt="Logo Eurobike"
+        draggable="false"
+        style="user-select: none; pointer-events: none"
+      />
+    </header>
+
+    <div class="container">
+      <form
+        action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00DE0000000eLmP"
+        method="POST"
+      >
+        <h2>Cadastrar Lead</h2>
+
+        <input type="hidden" name="oid" value="00DE0000000eLmP" />
+        <input
+          type="hidden"
+          name="retURL"
+          value="https://telefonistaeurobike.vercel.app/success.html"
+        />
+
+        <div class="form-group">
+          <label for="first_name">Nome</label>
+          <input
+            id="first_name"
+            name="first_name"
+            type="text"
+            maxlength="40"
+            autocomplete="given-name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="last_name">Sobrenome</label>
+          <input
+            id="last_name"
+            name="last_name"
+            type="text"
+            maxlength="80"
+            autocomplete="family-name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="mobile">Celular</label>
+          <input
+            id="mobile"
+            name="mobile"
+            type="text"
+            maxlength="15"
+            inputmode="tel"
+            autocomplete="tel-national"
+            required
+          />
+          <small class="hint">Formato: (99) 99999-9999</small>
+        </div>
+
+        <div class="form-group">
+          <label for="loja_eurobike">Loja</label>
+          <select
+            id="00NE0000004s3Zb"
+            name="00NE0000004s3Zb"
+            title="Loja"
+            required
+          >
+            <option value="">-- Selecione --</option>
+            <option value="Brasilia">Brasilia</option>
+            <option value="Goiânia">Goiânia</option>
+            <option value="Ribeirão Preto">Ribeirão Preto</option>
+            <option value="São Paulo">São Paulo</option>
+            <option value="Campinas">Campinas</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Descrição</label>
+          <textarea
+            id="description"
+            name="description"
+            rows="4"
+            placeholder="Descreva o motivo da ligação..."
+          ></textarea>
+        </div>
+
+        <div
+          class="g-recaptcha"
+          data-sitekey="6LdULhoUAAAAABpXZqES_losf00ntPDuKQEpo-B1"
+        ></div>
+        <br />
+
+        <button type="submit">Enviar</button>
+      </form>
+    </div>
+
+    <script src="./js/main.js"></script>
+  </body>
+</html>
